@@ -7,6 +7,8 @@ export default definePreview({
   addons: [addonA11y(), addonDocs()],
   parameters: {
     layout: 'padded',
+    // Accessibility violations fail the story test, not just warn.
+    a11y: { test: 'error' },
     controls: {
       matchers: {
        color: /(background|color)$/i,

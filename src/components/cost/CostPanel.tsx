@@ -27,20 +27,20 @@ export function CostPanel({ messages, contextWindow }: CostPanelProps) {
     <section aria-label="Conversation cost" className="flex flex-col gap-4">
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <p className="text-xs text-zinc-500">Conversation total</p>
+          <p className="text-xs text-zinc-500 dark:text-zinc-400">Conversation total</p>
           <p className="text-2xl font-semibold tabular-nums">{formatUsd(total)}</p>
         </div>
         <div>
-          <p className="text-xs text-zinc-500">Average per reply</p>
+          <p className="text-xs text-zinc-500 dark:text-zinc-400">Average per reply</p>
           <p className="text-2xl font-semibold tabular-nums">{formatUsd(average)}</p>
         </div>
       </div>
 
       <div>
-        <h2 className="mb-1 text-xs font-medium text-zinc-500">Cost per turn</h2>
+        <h2 className="mb-1 text-xs font-medium text-zinc-500 dark:text-zinc-400">Cost per turn</h2>
         <TurnChart turns={turns} />
         {growth !== null && growth >= 1.5 && (
-          <p className="mt-1 text-xs text-zinc-500">
+          <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
             Input cost is {growth.toFixed(1)}× the first turn: each request re-sends the whole conversation.
           </p>
         )}

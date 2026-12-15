@@ -43,7 +43,7 @@ export function CostBreakdown({ usage, cost, pricing, latencyMs }: CostBreakdown
       </div>
       <table className="w-full tabular-nums">
         <caption className="sr-only">Cost breakdown for this reply</caption>
-        <thead className="text-left text-zinc-500">
+        <thead className="text-left text-zinc-500 dark:text-zinc-400">
           <tr>
             <th className="pb-1 font-normal">Line</th>
             <th className="pb-1 text-right font-normal">Tokens</th>
@@ -56,13 +56,13 @@ export function CostBreakdown({ usage, cost, pricing, latencyMs }: CostBreakdown
             <tr key={r.label}>
               <td className="py-0.5">{r.label}</td>
               <td className="py-0.5 text-right">{formatTokens(r.tokens)}</td>
-              <td className="py-0.5 text-right text-zinc-500">{formatPerM(r.rate)}</td>
+              <td className="py-0.5 text-right text-zinc-500 dark:text-zinc-400">{formatPerM(r.rate)}</td>
               <td className="py-0.5 text-right">{formatUsd(r.amount)}</td>
             </tr>
           ))}
           {rows.length === 0 && (
             <tr>
-              <td colSpan={4} className="py-1 text-zinc-500">No tokens billed.</td>
+              <td colSpan={4} className="py-1 text-zinc-500 dark:text-zinc-400">No tokens billed.</td>
             </tr>
           )}
         </tbody>
@@ -74,9 +74,9 @@ export function CostBreakdown({ usage, cost, pricing, latencyMs }: CostBreakdown
         </tfoot>
       </table>
       {cost.warnings.map((w) => (
-        <p key={w} className="mt-2 text-zinc-500">{WARNING_TEXT[w] ?? w}</p>
+        <p key={w} className="mt-2 text-zinc-500 dark:text-zinc-400">{WARNING_TEXT[w] ?? w}</p>
       ))}
-      <p className="mt-2 text-zinc-500">
+      <p className="mt-2 text-zinc-500 dark:text-zinc-400">
         {latencyMs !== undefined && <>Latency {(latencyMs / 1000).toFixed(1)}s · </>}
         Prices from {pricing.source === "manual" ? "manual override" : "LiteLLM"}, {pricing.effectiveFrom.slice(0, 10)}
       </p>

@@ -13,6 +13,12 @@ npm install
 npm run dev
 ```
 
+Story tests (in the terminal and in Storybook's test panel) need Playwright's browser once:
+
+```bash
+npx playwright install chromium
+```
+
 Open http://localhost:3000, click **API keys**, paste a key for any provider, and chat. No database is needed: prices come from the bundled snapshot and conversations stay in your browser. A demo conversation with sample costs loads on first visit.
 
 ## Scripts
@@ -22,7 +28,8 @@ Open http://localhost:3000, click **API keys**, paste a key for any provider, an
 | `npm run dev` | Next.js dev server |
 | `npm run storybook` | Storybook on port 6006 |
 | `npm test` | Unit tests: cost engine, usage adapters, pricing import |
-| `npm run test:stories` | Every story as a browser test (run `npx playwright install chromium` once first) |
+| `npm run test:stories` | Every story as a browser test with accessibility checks, in light and dark mode |
+| `npm run test:all` | Type check, lint, unit tests, story tests and production build |
 | `npm run typecheck` / `npm run lint` | TypeScript and ESLint |
 | `npm run pricing:snapshot` | Refresh `src/lib/pricing/snapshot.json` from LiteLLM |
 | `npm run db:push` | Create the tables in your database (needs `DATABASE_URL`) |

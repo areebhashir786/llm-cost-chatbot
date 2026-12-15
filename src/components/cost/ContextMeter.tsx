@@ -12,7 +12,7 @@ export function ContextMeter({ used, contextWindow }: ContextMeterProps) {
 
   return (
     <div className="text-xs">
-      <div className="mb-1 flex justify-between text-zinc-500">
+      <div className="mb-1 flex justify-between text-zinc-500 dark:text-zinc-400">
         <span>Context used</span>
         <span className="tabular-nums">
           {formatTokens(used)} / {formatTokens(contextWindow)} ({pct < 1 && pct > 0 ? "<1" : Math.round(pct)}%)

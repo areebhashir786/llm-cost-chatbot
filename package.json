@@ -10,11 +10,12 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "test": "vitest run --project unit",
-    "test:stories": "vitest run --project storybook",
+    "test:stories": "vitest run --project storybook && COLOR_SCHEME=dark vitest run --project storybook",
     "typecheck": "tsc --noEmit",
     "pricing:snapshot": "tsx scripts/pricing-snapshot.ts",
     "db:push": "drizzle-kit push",
-    "db:sync": "tsx scripts/sync-pricing.ts"
+    "db:sync": "tsx scripts/sync-pricing.ts",
+    "test:all": "npm run typecheck && npm run lint && npm test && npm run test:stories && npm run build"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.21.0",
@@ -43,7 +44,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@vitest/browser-playwright": "5.1.2",
-    "@vitest/coverage-v8": "5.1.2",
+    "@vitest/coverage-v8": "^5.1.2",
     "dotenv": "^18.0.10",
     "drizzle-kit": "^0.31.11",
     "eslint": "^10",

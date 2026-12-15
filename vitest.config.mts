@@ -32,6 +32,8 @@ export default defineConfig({
               launchOptions: process.env.CHROME_PATH
                 ? { executablePath: process.env.CHROME_PATH }
                 : {},
+              // COLOR_SCHEME=dark runs every story (and its accessibility checks) in dark mode.
+              contextOptions: { colorScheme: process.env.COLOR_SCHEME === "dark" ? "dark" : "light" },
             }),
             instances: [{ browser: "chromium" }],
           },

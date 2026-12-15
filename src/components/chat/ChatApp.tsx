@@ -191,7 +191,7 @@ export function ChatApp({ models, providers, pricesVerifiedOn, demoConversation 
                     }`}
                   >
                     <span className="truncate">{c.title}</span>
-                    <span className="shrink-0 text-xs tabular-nums text-zinc-500">{formatUsd(conversationTotal(c.messages))}</span>
+                    <span className="shrink-0 text-xs tabular-nums text-zinc-500 dark:text-zinc-400">{formatUsd(conversationTotal(c.messages))}</span>
                   </button>
                 </li>
               ))}
@@ -227,7 +227,7 @@ export function ChatApp({ models, providers, pricesVerifiedOn, demoConversation 
         <div className="flex-1 overflow-y-auto p-4">
           <div className="mx-auto flex max-w-3xl flex-col gap-4">
             {active.messages.length === 0 && (
-              <div className="py-16 text-center text-sm text-zinc-500">
+              <div className="py-16 text-center text-sm text-zinc-500 dark:text-zinc-400">
                 <p className="text-base font-medium text-zinc-800 dark:text-zinc-200">Every reply shows what it cost.</p>
                 <p className="mt-1">Pick a model, add its API key, and send a message.</p>
               </div>
@@ -279,7 +279,7 @@ export function ChatApp({ models, providers, pricesVerifiedOn, demoConversation 
       {/* Costs */}
       <aside className="hidden w-80 shrink-0 flex-col gap-4 overflow-y-auto border-l border-zinc-200 p-4 lg:flex dark:border-zinc-800">
         <CostPanel messages={active.messages} contextWindow={model.contextWindow} />
-        <p className="mt-auto text-xs text-zinc-500">Prices verified {pricesVerifiedOn}. Source: LiteLLM price list.</p>
+        <p className="mt-auto text-xs text-zinc-500 dark:text-zinc-400">Prices verified {pricesVerifiedOn}. Source: LiteLLM price list.</p>
       </aside>
 
       <dialog
@@ -289,7 +289,7 @@ export function ChatApp({ models, providers, pricesVerifiedOn, demoConversation 
       >
         <div className="mb-3 flex items-center justify-between">
           <h2 className="font-semibold">API keys</h2>
-          <button type="button" onClick={() => settingsRef.current?.close()} aria-label="Close" className="text-zinc-500">
+          <button type="button" onClick={() => settingsRef.current?.close()} aria-label="Close" className="text-zinc-500 dark:text-zinc-400">
             ✕
           </button>
         </div>

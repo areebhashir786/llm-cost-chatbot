@@ -25,7 +25,7 @@ export function KeySettings({ providers, keys, onSave }: KeySettingsProps) {
         setSaved(true);
       }}
     >
-      <p className="text-xs text-zinc-500">
+      <p className="text-xs text-zinc-500 dark:text-zinc-400">
         Keys stay in this browser and are sent only with your own requests. The server uses each key for one call and never stores it.
       </p>
       {providers.map((p) => (

@@ -19,7 +19,7 @@ export function ModelPicker({ models, value, onChange, availableProviders }: Mod
 
   return (
     <div className="flex flex-col gap-1">
-      <label htmlFor="model-picker" className="text-xs font-medium text-zinc-500">
+      <label htmlFor="model-picker" className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
         Model
       </label>
       <select
@@ -42,7 +42,7 @@ export function ModelPicker({ models, value, onChange, availableProviders }: Mod
           </optgroup>
         ))}
       </select>
-      {selected && <p className="text-xs tabular-nums text-zinc-500">{priceLabel(selected)}</p>}
+      {selected && <p className="text-xs tabular-nums text-zinc-500 dark:text-zinc-400">{priceLabel(selected)}</p>}
     </div>
   );
 }
