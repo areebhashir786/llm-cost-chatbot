@@ -20,7 +20,7 @@ const pricing = (id: string, input: string, output: string, cacheRead: string | 
   tierOutputPerM: null,
   tierCacheReadPerM: null,
   source: "snapshot",
-  effectiveFrom: "2026-12-15",
+  effectiveFrom: "2026-12-14",
   ...extra,
 });
 
@@ -52,21 +52,27 @@ export const usageStates = {
 /** A conversation where each turn re-sends a longer history. */
 export const sampleConversation: ChatMessage[] = (() => {
   const turns = [
-    ["What's the difference between a process and a thread?", 420, 0, 310],
-    ["How do they share memory?", 760, 0, 280],
-    ["Show me a Python example with threading.", 1080, 0, 520],
-    ["Now the same with multiprocessing.", 1650, 0, 610],
-    ["Which one should I use for a web scraper?", 2300, 0, 350],
-    ["And for image resizing on 8 cores?", 2700, 0, 290],
+    ["What's the difference between a process and a thread?", 420, 0, 310,
+      "A process is a running program with its own memory space. A thread runs inside a process and shares that process's memory with its other threads.\n\nProcesses are isolated, so a crash in one doesn't take down the others. Threads are lighter to create and switch between, but they need locks around shared data."],
+    ["How do they share memory?", 760, 0, 280,
+      "Threads share the heap directly, so any thread can read or write the same objects. Processes don't share memory by default: they pass data through pipes, sockets or queues, or map a shared-memory block explicitly."],
+    ["Show me a Python example with threading.", 1080, 0, 520,
+      "from concurrent.futures import ThreadPoolExecutor\nimport requests\n\nurls = [\"https://example.com\"] * 10\n\nwith ThreadPoolExecutor(max_workers=5) as pool:\n    pages = list(pool.map(requests.get, urls))\n\nprint(len(pages))"],
+    ["Now the same with multiprocessing.", 1650, 0, 610,
+      "from concurrent.futures import ProcessPoolExecutor\n\ndef work(n):\n    return sum(i * i for i in range(n))\n\nif __name__ == \"__main__\":\n    with ProcessPoolExecutor() as pool:\n        print(list(pool.map(work, [10**6] * 8)))"],
+    ["Which one should I use for a web scraper?", 2300, 0, 350,
+      "Threads. A scraper spends most of its time waiting on the network, and Python releases the GIL while it waits, so threads (or asyncio) give you the speed-up without the overhead of extra processes."],
+    ["And for image resizing on 8 cores?", 2700, 0, 290,
+      "Processes. Resizing is CPU-bound, and the GIL lets only one thread run Python code at a time. A ProcessPoolExecutor with 8 workers uses all 8 cores."],
   ] as const;
   const out: ChatMessage[] = [];
-  turns.forEach(([question, input, cached, output], i) => {
+  turns.forEach(([question, input, cached, output, answer], i) => {
     out.push({ id: `u${i}`, role: "user", content: question });
     const p = priced({ uncachedInput: input, cachedInput: cached, cacheWrite: 0, output, reasoning: 0 }, "gpt-5.4-mini");
     out.push({
       id: `a${i}`,
       role: "assistant",
-      content: `Sample answer ${i + 1}. In the real app this is the model's reply.`,
+      content: answer,
       modelId: p.modelId,
       usage: p.usage,
       cost: p.cost,

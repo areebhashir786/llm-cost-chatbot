@@ -10,8 +10,8 @@ export function formatUsd(amount: string | number): string {
   const abs = d.abs();
   if (abs.gte(1)) return `$${d.toFixed(2)}`;
   if (abs.gte(0.01)) return `$${d.toFixed(4)}`;
-  // Keep 2 significant digits for tiny amounts.
-  return `$${d.toSignificantDigits(2).toFixed()}`;
+  // Tiny amounts keep 2 significant digits (with trailing zeros, so $0.0040 not $0.004).
+  return `$${d.toPrecision(2)}`;
 }
 
 export function formatTokens(n: number): string {

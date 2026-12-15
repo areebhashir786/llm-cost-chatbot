@@ -6,6 +6,12 @@ Costs come from the token counts the provider actually billed (the `usage` objec
 
 **The main idea it shows:** every request re-sends the whole conversation, so input cost grows with each turn even when the questions stay short. The per-turn chart makes that visible.
 
+![Chat with per-reply cost breakdown and per-turn cost chart](docs/screenshots/app-dark.png)
+
+| Light mode | Cost states in Storybook |
+| --- | --- |
+| ![Light mode](docs/screenshots/app-light.png) | ![CostLine long-context story in Storybook](docs/screenshots/storybook.png) |
+
 ## Quick start
 
 ```bash
