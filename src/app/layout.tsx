@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: "A chatbot that shows the exact cost of every message across OpenAI, Anthropic, Gemini and Grok.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">{children}</body>
